@@ -13,6 +13,14 @@ ext.mod_version = "${project.mod_base_version}+${project.minecraft_version}"
 version = ext.mod_version
 ext.fabric_api_version = project.fabric_api_version.tokenize('+')[0]
 
+loom {
+    runs {
+        client {
+            programArguments.add('--offlineDeveloperMode')
+        }
+    }
+}
+
 processResources {
     inputs.properties([
         "mod_version": project.mod_version,
