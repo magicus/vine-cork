@@ -39,7 +39,7 @@ public class VineCorkMod implements ModInitializer {
         VineCorkSavedData savedData = VineCorkSavedData.get(serverLevel);
         if (!savedData.markCorked(pos)) return InteractionResult.PASS;
 
-        serverLevel.playSound(null, pos, SoundEvents.SHEARS_SNIP, SoundSource.BLOCKS, 1.0F, 1.0F);
+        serverLevel.playSound(null, pos, SoundEvents.SHEARS_SNIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
         return InteractionResult.SUCCESS;
     }
